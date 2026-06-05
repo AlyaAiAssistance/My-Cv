@@ -11,31 +11,47 @@ menuIcon.onclick = () => {
 let sections = document.querySelectorAll('section');
 let navLinks = document.querySelectorAll('header nav a');
 
-window.onscroll = () => {
-    sections.forEach(sec => {
-        let top = window.scrollY;
-        let offset = sec.offsetTop - 100;
-        let height = sec.offsetHeight;
-        let id = sec.getAttribute('id');
+// Intersection Observer for animations
+const observerOptions = {
+    threshold: 0.15,
+    rootMargin: '0px 0px -10% 0px' 
+};
 
-        if(top >= offset && top < offset + height) {
-            // active navbar links
+const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show-animate');
+            
+            // Active navbar links logic
+            let id = entry.target.getAttribute('id');
             navLinks.forEach(links => {
                 links.classList.remove('active');
-                document.querySelector('header nav a[href*=' + id + ']').classList.add('active');
+                let targetLink = document.querySelector('header nav a[href*=' + id + ']');
+                if (targetLink) {
+                    targetLink.classList.add('active');
+                }
             });
-            // active sections for animation on scroll
-            sec.classList.add('show-animate');
-        }
-        // if want to animation that repeats on scroll use this
-        else {
-            sec.classList.remove('show-animate');
         }
     });
+}, observerOptions);
 
+sections.forEach(sec => {
+    sectionObserver.observe(sec);
+});
+
+// Initial check for sections already in view
+window.addEventListener('load', () => {
+    sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom >= 0) {
+            sec.classList.add('show-animate');
+        }
+    });
+});
+
+window.onscroll = () => {
     // sticky navbar
     let header = document.querySelector('header');
-
     header.classList.toggle('sticky', window.scrollY > 100);
 
     // remove toggle icon and navbar when click navbar links (scroll)
@@ -44,6 +60,45 @@ window.onscroll = () => {
 
     // animation footer on scroll
     let footer = document.querySelector('footer');
+    if (footer) {
+        footer.classList.toggle('show-animate', this.innerHeight + this.scrollY >= document.scrollingElement.scrollHeight - 20);
+    }
+}
 
-    footer.classList.toggle('show-animate', this.innerHeight + this.scrollY >= document.scrollingElement.scrollHeight);
+// Dynamic Year Calculation for Education
+const academicYearDisplay = document.getElementById('academic-year-display');
+if (academicYearDisplay) {
+    const startYear = 2025;
+    const currentYear = new Date().getFullYear();
+    let academicYear = currentYear - startYear + 1;
+    
+    if (academicYear < 1) academicYear = 1;
+    if (academicYear > 4) academicYear = 4;
+    
+    const suffixes = ["th", "st", "nd", "rd"];
+    const suffix = (academicYear >= 1 && academicYear <= 3) ? suffixes[academicYear] : suffixes[0];
+    
+    academicYearDisplay.textContent = `${academicYear}${suffix} Year`;
+}
+
+// Dynamic Copyright Year
+const copyrightYear = document.getElementById('copyright-year');
+if (copyrightYear) {
+    copyrightYear.textContent = new Date().getFullYear();
+}
+
+// Cycling Titles
+const textAnimateH3 = document.querySelector('.text-animate h3');
+if (textAnimateH3) {
+    const titles = [
+        "AI Automation Developer",
+        "Full Stack Web Developer",
+        "B.Tech CSE Student"
+    ];
+    let titleIndex = 0;
+
+    setInterval(() => {
+        titleIndex = (titleIndex + 1) % titles.length;
+        textAnimateH3.textContent = titles[titleIndex];
+    }, 6000); 
 }

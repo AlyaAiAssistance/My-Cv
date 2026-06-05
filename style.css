@@ -79,17 +79,17 @@ body {
 }
 
 section {
-    min-height: 100vh;
-    padding: 10rem 9% 2rem;
+    min-height: auto;
+    padding: 10rem 9% 5rem;
+    scroll-margin-top: 0;
 }
 
 .home {
     display: flex;
     align-items: center;
     padding: 0 9%;
-    background: url('/images/home.jpg') no-repeat;
-    background-size: cover;
-    background-position: center;
+    min-height: 100vh;
+    background: var(--bg-color);
 }
 
 .home-content {
@@ -258,6 +258,32 @@ section {
     width: 100%;
 }
 
+.home-img {
+    position: relative;
+    width: 32vw;
+    height: 32vw;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+}
+
+.home-img img {
+    width: 90%;
+    height: 90%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: .5rem solid var(--main-color);
+    box-shadow: 0 0 2rem rgba(0, 171, 240, 0.3);
+    transition: .5s ease;
+}
+
+.home-img:hover img {
+    box-shadow: 0 0 4rem var(--main-color);
+    transform: scale(1.02);
+}
+
 .home-imgHover {
     position: absolute;
     top: 0;
@@ -278,15 +304,14 @@ section {
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.5rem;
     background: var(--second-bg-color);
-    padding-bottom: 6rem;
 }
 
 .heading {
     position: relative;
     font-size: 5rem;
-    margin-bottom: 3rem;
+    margin-bottom: 2rem;
     text-align: center;
 }
 
@@ -306,8 +331,17 @@ span {
 
 .about-img img {
     width: 90%;
+    height: 90%;
+    object-fit: cover;
     border-radius: 50%;
-    border: .2rem solid var(--main-color);
+    border: .5rem solid var(--main-color);
+    box-shadow: 0 0 2rem rgba(0, 171, 240, 0.3);
+    transition: .5s ease;
+}
+
+.about-img:hover img {
+    box-shadow: 0 0 4rem var(--main-color);
+    transform: scale(1.02);
 }
 
 .about-img .circle-spin {
@@ -356,7 +390,7 @@ span {
     align-items: center;
     flex-direction: column;
     min-height: auto;
-    padding-bottom: 5rem;
+    padding-bottom: 3rem;
 }
 
 .education .education-row {
@@ -571,6 +605,27 @@ span {
     transform: translateX(-50%);
 }
 
+.contact-info {
+    position: relative;
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2rem;
+}
+
+.contact-info i {
+    color: var(--main-color);
+    margin-right: 1rem;
+}
+
+.contact-info a {
+    color: var(--text-color);
+    transition: .3s;
+}
+
+.contact-info a:hover {
+    color: var(--main-color);
+}
+
 .contact form {
     max-width: 70rem;
     margin: 0 auto;
@@ -716,12 +771,12 @@ span {
 .navbar .animate,
 #menu-icon .animate,
 .home.show-animate .animate {
-    animation: showRight 1s ease forwards;
+    animation: showRight 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     animation-delay: calc(.3s * var(--i));
 }
 
 .animate.scroll {
-    transition: 1s ease;
+    transition: 1.2s cubic-bezier(0.4, 0, 0.2, 1);
     transition-delay: calc(.3s / var(--i));
     animation: none;
 }
@@ -738,10 +793,12 @@ section:nth-child(odd) .animate.scroll,
 .about.show-animate .animate.scroll,
 .education.show-animate .animate.scroll,
 .skills.show-animate .animate.scroll,
+.services.show-animate .animate.scroll,
 .contact.show-animate .animate.scroll,
 .footer.show-animate .animate.scroll {
     transition-delay: calc(.3s * var(--i));
     width: 0;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 ::-moz-selection { /* Code for Firefox */
@@ -756,6 +813,121 @@ section:nth-child(odd) .animate.scroll,
 
 
 /* BREAKPOINTS */
+.services,
+.projects {
+    background: var(--second-bg-color);
+}
+
+.projects {
+    background: var(--bg-color);
+}
+
+.services-container,
+.projects-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.services-container .services-box {
+    flex: 1 1 30rem;
+    background: var(--bg-color);
+    padding: 3rem 2rem 4rem;
+    border-radius: 2rem;
+    text-align: center;
+    border: .2rem solid var(--bg-color);
+    transition: .5s ease;
+}
+
+.services-container .services-box:hover {
+    border-color: var(--main-color);
+    transform: scale(1.02);
+}
+
+.services-box i {
+    font-size: 7rem;
+    color: var(--main-color);
+}
+
+.services-box h3 {
+    font-size: 2.6rem;
+}
+
+.services-box p {
+    font-size: 1.6rem;
+    margin: 1rem 0 3rem;
+}
+
+.projects-container .projects-box {
+    position: relative;
+    border-radius: 2rem;
+    box-shadow: 0 0 1rem var(--bg-color);
+    overflow: hidden;
+    display: flex;
+    flex: 1 1 30rem;
+    height: 30rem;
+}
+
+.projects-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s ease;
+}
+
+.projects-box:hover img {
+    transform: scale(1.1);
+}
+
+.projects-box .projects-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, .1), var(--main-color));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 0 4rem;
+    transform: translateY(100%);
+    transition: .5s ease;
+}
+
+.projects-box:hover .projects-layer {
+    transform: translateY(0);
+}
+
+.projects-layer h4 {
+    font-size: 3rem;
+    color: var(--bg-color);
+}
+
+.projects-layer p {
+    font-size: 1.6rem;
+    margin: .3rem 0 1rem;
+    color: var(--bg-color);
+}
+
+.projects-layer a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 5rem;
+    height: 5rem;
+    background: var(--text-color);
+    border-radius: 50%;
+}
+
+.projects-layer a i {
+    font-size: 2rem;
+    color: var(--second-bg-color);
+}
+
 @media (max-width: 1200px) {
     html {
         font-size: 55%;
@@ -768,7 +940,7 @@ section:nth-child(odd) .animate.scroll,
     }
 
     section {
-        padding: 10rem 4% 2rem;
+        padding: 10rem 4% 5rem;
     }
 
     .home {
@@ -879,6 +1051,11 @@ section:nth-child(odd) .animate.scroll,
 
     .education {
         padding: 10rem 4% 5rem 5%;
+    }
+
+    .about-img {
+        width: 20rem;
+        height: 20rem;
     }
 
     .contact form .input-box .input-field {
